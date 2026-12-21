@@ -42,6 +42,7 @@ const CSS=`
 .cols>div{width:min(50cqw,100%)} /* tekstkolom = helft van de paginabreedte */
 .small{font-size:14px;letter-spacing:.19em;text-transform:uppercase;margin:0 0 14px}
 .foot .small{font-size:11px}
+.foot .back{align-self:flex-start}.foot .back .small{display:block;margin:0}
 .txt p.small{font-size:14px;line-height:1.4;margin:0 0 14px} /* bedrijfsnaam */
 h1{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 calc(40px*var(--f));font-weight:700;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .txt p{font-size:20px;line-height:1.55;font-weight:400;margin:0;text-wrap:pretty;hyphens:manual}
@@ -73,7 +74,7 @@ function render(c){
  ${shot(0,'hero')}
  <section class="cols txt mid"><div><p>${nb(c.text)}</p></div></section>
  ${c.imgs.slice(1).map((_,k)=>shot(k+1)).join('')}
- <nav class="foot" aria-label="Meer voorbeelden"><a href="${homeUrl}">← Alle voorbeelden</a><a class="next" href="${caseUrl(next.slug)}"><span class="small">Volgende DM</span><b>${esc(next.client)}: ${esc(next.title)} →</b></a></nav>
+ <nav class="foot" aria-label="Meer voorbeelden"><a class="back" href="${homeUrl}"><span class="small">Terug</span></a><a class="next" href="${caseUrl(next.slug)}"><span class="small">Volgende DM</span><b>${esc(next.client)}: ${esc(next.title)} →</b></a></nav>
 </div>`}
 
 function parallax(R){
