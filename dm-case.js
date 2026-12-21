@@ -38,7 +38,7 @@ const CSS=`
 @media(max-width:900px){.wrap{--f:.8}}
 @media(max-width:600px){.wrap{--f:.65;--side:26px}}
 .rings{position:absolute;z-index:-1;top:0;left:50%;width:max(100%,900px);height:auto;transform:translateX(-50%);pointer-events:none;user-select:none}
-.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);padding:0 var(--side)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);padding:0 var(--side)}
 .cols>div{grid-column:2}
 .small{font-size:11px;letter-spacing:.19em;text-transform:uppercase;margin:0 0 14px}
 h1{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 calc(40px*var(--f));font-weight:700;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
