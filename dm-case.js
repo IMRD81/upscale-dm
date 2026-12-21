@@ -41,7 +41,7 @@ const CSS=`
 .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);padding:0 var(--side)}
 .cols>div{grid-column:2}
 .small{font-size:11px;letter-spacing:.19em;text-transform:uppercase;margin:0 0 14px}
-h1{font-size:clamp(34px,4.2vw,60px);line-height:1.08;letter-spacing:-.03em;margin:0 0 calc(40px*var(--f));font-weight:700;text-wrap:balance}
+h1{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 calc(40px*var(--f));font-weight:700;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .txt p{font-size:20px;line-height:1.55;font-weight:400;margin:0;text-wrap:pretty;hyphens:manual}
 .shot{position:relative;overflow:hidden;margin:0 var(--side);background:#d8d1c8}
 .shot img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;display:block;will-change:transform}
@@ -65,7 +65,7 @@ const nb=s=>esc(s).replace(/ ([^ ]{1,3}) /g,' $1&nbsp;').replace(/ ([^ ]+)$/,'&n
 function render(c){
  const i=CASES.indexOf(c),next=CASES[(i+1)%CASES.length];
  const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
- return `<div class="wrap">
+ return `<div class="wrap" lang="nl">
  <img class="rings" src="${BASE}assets/cases/ringen.webp" alt="" aria-hidden="true">
  <header class="cols txt"><div><p class="small">${esc(c.client)}</p><h1>${nb(c.title)}</h1><p>${nb(c.intro)}</p></div></header>
  ${shot(0,'hero')}
