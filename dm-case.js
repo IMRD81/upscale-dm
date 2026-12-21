@@ -34,12 +34,12 @@ const CASES=[
 const CSS=`
 :host{display:block;width:100%}
 *{box-sizing:border-box}
-.wrap{--bg:#E7E1DA;--ink:#2A3B47;--mint:#81EDB5;--side:clamp(24px,10vw,210px);--f:1;position:relative;isolation:isolate;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 Brockmann,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;padding:calc(230px*var(--f)) 0 calc(150px*var(--f))}
+.wrap{container-type:inline-size;--bg:#E7E1DA;--ink:#2A3B47;--mint:#81EDB5;--side:clamp(24px,10vw,210px);--f:1;position:relative;isolation:isolate;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 Brockmann,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;padding:calc(230px*var(--f)) 0 calc(150px*var(--f))}
 @media(max-width:900px){.wrap{--f:.8}}
 @media(max-width:600px){.wrap{--f:.65;--side:26px}}
 .rings{position:absolute;z-index:-1;top:0;left:50%;width:max(100%,900px);height:auto;transform:translateX(-50%);pointer-events:none;user-select:none}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);padding:0 var(--side)}
-.cols>div{grid-column:1}
+.cols{padding:0 var(--side)}
+.cols>div{width:min(50cqw,100%)} /* tekstkolom = helft van de paginabreedte */
 .small{font-size:14px;letter-spacing:.19em;text-transform:uppercase;margin:0 0 14px}
 .foot .small{font-size:11px}
 h1{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 calc(40px*var(--f));font-weight:700;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
@@ -55,7 +55,7 @@ h1{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;margi
 .foot .next{text-align:right}
 .foot .next .small{display:block;margin:0 0 4px}
 .foot .next b{font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em}
-@media(max-width:700px){.cols{grid-template-columns:1fr}.cols>div{grid-column:1}.txt p{font-size:18px}.foot{flex-direction:column-reverse;align-items:flex-start}.foot .next{text-align:left}}
+@media(max-width:700px){.cols>div{width:100%}.txt p{font-size:18px}.foot{flex-direction:column-reverse;align-items:flex-start}.foot .next{text-align:left}}
 @media(prefers-reduced-motion:reduce){.shot img{top:0;height:100%;transform:none!important}}
 `;
 const fontCss=['regular',400,'medium',500,'semibold',600,'bold',700].reduce((a,v,i,arr)=>i%2?a:a+`@font-face{font-family:Brockmann;src:url(${BASE}fonts/brockmann-${v}.woff2) format("woff2");font-weight:${arr[i+1]};font-display:swap}`,'');
