@@ -42,6 +42,7 @@ const CSS=`
 .cols>div{width:min(50cqw,100%)} /* tekstkolom = helft van de paginabreedte */
 .small{font-size:14px;letter-spacing:.19em;text-transform:uppercase;margin:0 0 14px}
 .foot .small{font-size:11px}
+.txt p.small{font-size:14px;line-height:1.4;margin:0 0 14px} /* bedrijfsnaam */
 h1{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 calc(40px*var(--f));font-weight:700;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .txt p{font-size:20px;line-height:1.55;font-weight:400;margin:0;text-wrap:pretty;hyphens:manual}
 .shot{position:relative;overflow:hidden;margin:0 var(--side);background:#d8d1c8}
