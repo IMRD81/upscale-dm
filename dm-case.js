@@ -12,7 +12,7 @@ const CASES=[
 {slug:'its-us-lamp',client:'It’s Us',title:'Een zwevende lamp',
  intro:'It’s Us maakt het onmogelijke mogelijk. Dat wilden we niet vertellen, maar laten ervaren. Daarom kregen beslissers een doos met daarin alleen een lamp. Een mooie lamp, maar zonder voet doet hij niets. Op de kaart erbij stond één vraag: hoe is het toch mogelijk?',
  text:'Het antwoord stond op bridgingtheimpossible.nl/lamp. Wie zich daar aanmeldde, kreeg de voet thuisbezorgd. Pas dan zweeft de lamp echt, boven een magnetisch plateau. Zo werd de mailing een gesprek in twee stappen: eerst nieuwsgierigheid, dan een reactie. Elke ontvanger die de voet aanvroeg, liet zelf weten dat hij openstond voor contact. En de lamp staat daarna nog elke dag op het bureau, als bewijs van de belofte van It’s Us: bridging the impossible.',
- imgs:[[2000,1327,'De dichte doos van It’s Us'],[2000,1327,'De doos half open met de kaart ‘Hoe is het toch mogelijk?’'],[2000,1327,'De open doos met de lamp in schuim, van bovenaf'],[2000,1327,'De opengevouwen kaart met de lamp'],[2000,1125,'De landingspagina ‘Laat de lamp zweven’ op een laptop'],[2000,1327,'De kaart met de QR-code'],[2000,1327,'Een zwevende lamp naast de verpakking met ‘Bridging the impossible’']]},
+ imgs:[[2000,1327,'De dichte doos van It’s Us'],[2000,1327,'De doos half open met de kaart ‘Hoe is het toch mogelijk?’'],[2000,1327,'De open doos met de lamp in schuim, van bovenaf'],[2000,1327,'De opengevouwen kaart met de lamp'],[2000,1125,'De landingspagina ‘Laat de lamp zweven’ op een laptop'],[2000,1327,'Een zwevende lamp naast de verpakking met ‘Bridging the impossible’'],[2000,1327,'De kaart met de QR-code']]},
 {slug:'dit-personeel',client:'DIT Personeel',title:'Trek een blik open!',
  intro:'DIT Personeel levert snel en flexibel tijdelijke krachten. Voor een uitzendbureau draait alles om tempo, dus de mailing moest dat gevoel meteen overbrengen. Het resultaat is een blik met de vraag ‘Snel mensen nodig?’ en daaronder de oplossing: trek een blik open.',
  text:'In het blik zitten geen werknemers van vlees en bloed, maar van drop. Een helm, een werkjas, een ketting, een kruis: elk snoepje staat voor een vak waarin DIT mensen levert. De verpakking presenteert het blik met een knipoog als ‘unieke innovatieve tool voor recruitment van tijdelijk personeel’. Het kaartje van de eigen accountmanager maakt de stap naar contact klein: ‘Mensen nodig? Bel mij, ik pak het graag aan.’ Zo sluit de mailing naadloos aan op de pay-off van DIT: pakt het aan.',
@@ -66,7 +66,7 @@ const nb=s=>esc(s).replace(/ ([^ ]{1,3}) /g,' $1&nbsp;').replace(/ ([^ ]+)$/,'&n
 
 function render(c){
  const i=CASES.indexOf(c),next=CASES[(i+1)%CASES.length];
- const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=2" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
+ const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=3" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
  return `<div class="wrap" lang="nl">
  <img class="rings" src="${BASE}assets/cases/ringen.webp" alt="" aria-hidden="true">
  <header class="cols txt"><div><p class="small">${esc(c.client)}</p><h1>${nb(c.title)}</h1><p>${nb(c.intro)}</p></div></header>
