@@ -20,7 +20,7 @@ const CASES=[
 {slug:'present-connection',client:'Present Connection',title:'Software development is net wijn',
  intro:'Present Connection levert softwareontwikkelaars, voor een korte klus of voor langere tijd. Maar bij software development weten bedrijven vaak nog niet precies wat ze nodig hebben. Net als bij wijn ontdek je je smaak pas door te proeven. Dat werd het idee achter deze mailing.',
  text:'Beslissers ontvingen een doos met twee kristallen wijnglazen en een brief met de kop ‘Het begint met proeven!’. Lege glazen, met een goede reden. Wie zich aanmeldt op presentconnection.eu/wijn, krijgt bezoek van Present Connection, met een wijn op maat. Onder het genot van een glas bespreek je wat je zoekt in software development. Zo wordt een koude kennismaking een warm gesprek, dat de ontvanger zelf heeft aangevraagd.',
- imgs:[[2000,1327,'De brief naast het doosje met wijnglazen'],[2000,1327,'De open doos met de brief en een glas wijn'],[2000,1327,'De dichte doos ‘Software development: het is eigenlijk net wijn’'],[2000,1125,'De doos, het glazendoosje en de brief naast elkaar']]},
+ imgs:[[2000,1125,'De doos, het glazendoosje en de brief naast elkaar'],[2000,1327,'De brief naast het doosje met wijnglazen'],[2000,1327,'De open doos met de brief en een glas wijn'],[2000,1327,'De dichte doos ‘Software development: het is eigenlijk net wijn’']]},
 {slug:'its-us-scherp',client:'It’s Us',title:'Klanttevredenheidsonderzoek: Houdt u ons scherp?',
  intro:'It’s Us wilde weten hoe klanten de samenwerking ervaren. Een klanttevredenheidsonderzoek dus, maar dan een waar mensen graag aan meedoen. De vraag op de doos was direct: ‘Hou je ons scherp?’',
  text:'In de doos zit een professionele messenset, met het logo van It’s Us in het heft gegraveerd. De kaart erbij geeft het antwoord: ‘Dan houden wij jou scherp!’ Een paar dagen later volgt per e-mail de uitnodiging voor een kort online onderzoek van maximaal twee minuten. Het cadeau komt dus vooraf, als blijk van waardering. Dat maakt meedoen vanzelfsprekend. Zo houden klant en leverancier elkaar scherp, en krijgt It’s Us de input om de samenwerking nog beter te maken.',
@@ -67,7 +67,7 @@ const nb=s=>esc(s).replace(/ ([^ ]{1,3}) /g,' $1&nbsp;').replace(/ ([^ ]+)$/,'&n
 
 function render(c){
  const i=CASES.indexOf(c),next=CASES[(i+1)%CASES.length];
- const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=3" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
+ const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=4" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
  return `<div class="wrap" lang="nl">
  <img class="rings" src="${BASE}assets/cases/ringen.webp" alt="" aria-hidden="true">
  <header class="cols txt"><div><p class="small">${esc(c.client)}</p><h1>${nb(c.title)}</h1><p>${nb(c.intro)}</p></div></header>
