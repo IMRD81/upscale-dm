@@ -9,7 +9,7 @@ const caseUrl=slug=>ON_WIX?'/dm-'+slug:BASE+'dm/'+slug+'.html';
 const homeUrl=ON_WIX?'/creatieve-dm#projecten':BASE+'index.html#projecten';
 
 const CASES=[
-{slug:'its-us-lamp',client:'It’s Us',title:'Een zwevende lamp',
+{slug:'its-us-lamp',client:'It’s Us',title:'Een zwevende lamp',textAfter:4,
  intro:'It’s Us maakt het onmogelijke mogelijk. Dat wilden we niet vertellen, maar laten ervaren. Daarom kregen beslissers een doos met daarin alleen een lamp. Een mooie lamp, maar zonder voet doet hij niets. Op de kaart erbij stond één vraag: hoe is het toch mogelijk?',
  text:'Het antwoord stond op bridgingtheimpossible.nl/lamp. Wie zich daar aanmeldde, kreeg de voet thuisbezorgd. Pas dan zweeft de lamp echt, boven een magnetisch plateau. Zo werd de mailing een gesprek in twee stappen: eerst nieuwsgierigheid, dan een reactie. Elke ontvanger die de voet aanvroeg, liet zelf weten dat hij openstond voor contact. En de lamp staat daarna nog elke dag op het bureau, als bewijs van de belofte van It’s Us: bridging the impossible.',
  imgs:[[2000,1327,'De dichte doos van It’s Us'],[2000,1327,'De doos half open met de kaart ‘Hoe is het toch mogelijk?’'],[2000,1327,'De open doos met de lamp in schuim, van bovenaf'],[2000,1327,'De opengevouwen kaart met de lamp'],[2000,1125,'De landingspagina ‘Laat de lamp zweven’ op een laptop'],[2000,1327,'Een zwevende lamp naast de verpakking met ‘Bridging the impossible’'],[2000,1327,'De kaart met de QR-code']]},
@@ -71,9 +71,9 @@ function render(c){
  return `<div class="wrap" lang="nl">
  <img class="rings" src="${BASE}assets/cases/ringen.webp" alt="" aria-hidden="true">
  <header class="cols txt"><div><p class="small">${esc(c.client)}</p><h1>${nb(c.title)}</h1><p>${nb(c.intro)}</p></div></header>
- ${shot(0,'hero')}
+ ${c.imgs.slice(0,c.textAfter||1).map((_,k)=>shot(k,k?'':'hero')).join('')}
  <section class="cols txt mid"><div><p>${nb(c.text)}</p></div></section>
- ${c.imgs.slice(1).map((_,k)=>shot(k+1)).join('')}
+ ${c.imgs.slice(c.textAfter||1).map((_,k)=>shot(k+(c.textAfter||1))).join('')}
  <nav class="foot" aria-label="Meer voorbeelden"><a class="back" href="${homeUrl}"><span class="small">Terug</span></a><a class="next" href="${caseUrl(next.slug)}"><span class="small">Volgende DM</span><b>${esc(next.client)}: ${esc(next.title)} →</b></a></nav>
 </div>`}
 
