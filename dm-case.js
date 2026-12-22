@@ -20,7 +20,7 @@ const CASES=[
 {slug:'data-access',client:'Data Access',title:'Er is altijd een kortere route',
  intro:'Data Access maakt DataFlex: één ontwikkelomgeving waarin softwareteams zakelijke applicaties bouwen voor web, mobiel en Windows. Eén programmeertaal, één framework, één studio. Geen omwegen dus. Die boodschap moest bij IT-beslissers binnenkomen op een manier die ze niet snel vergeten.',
  text:'Op de oranje doos staat de vraag: ‘Hoeveel omwegen worden er in uw bedrijf gemaakt?’ Binnen ligt een houten doolhofspel, met een kogeltje dat de lange weg langs alle gaten moet afleggen. Leuk als spelletje, maar bij softwareontwikkeling zit niemand op onnodige omwegen te wachten. De brief geeft het antwoord: er is altijd een kortere route. Wie wil zien hoe DataFlex die route mogelijk maakt, scant de QR-code en plant een afspraak van 30 minuten.',
- imgs:[[2000,1327,'De open doos met het doolhofspel naast de brief'],[2000,1327,'De doos, het doolhofspel en de brief van bovenaf'],[2000,1327,'De dichte doos ‘Hoeveel omwegen worden er in uw bedrijf gemaakt?’ met het doolhof en de brief']]},
+ imgs:[[2000,1327,'De open doos met het doolhofspel naast de brief'],[2000,1327,'De dichte doos ‘Hoeveel omwegen worden er in uw bedrijf gemaakt?’ met het doolhof en de brief'],[2000,1327,'De doos, het doolhofspel en de brief van bovenaf']]},
 {slug:'present-connection',client:'Present Connection',title:'Software development is net wijn',
  intro:'Present Connection levert softwareontwikkelaars, voor een korte klus of voor langere tijd. Maar bij software development weten bedrijven vaak nog niet precies wat ze nodig hebben. Net als bij wijn ontdek je je smaak pas door te proeven. Dat werd het idee achter deze mailing.',
  text:'Beslissers ontvingen een doos met twee kristallen wijnglazen en een brief met de kop ‘Het begint met proeven!’. Lege glazen, met een goede reden. Wie zich aanmeldt op presentconnection.eu/wijn, krijgt een wijn op maat. Die wordt persoonlijk gebracht door iemand van Present Connection. Een mooi moment om ook even de behoeften op het gebied van softwareontwikkeling te bespreken.',
@@ -71,7 +71,7 @@ const nb=s=>esc(s).replace(/ ([^ ]{1,3}) /g,' $1&nbsp;').replace(/ ([^ ]+)$/,'&n
 
 function render(c){
  const i=CASES.indexOf(c),next=CASES[(i+1)%CASES.length];
- const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=5" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
+ const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=6" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
  return `<div class="wrap" lang="nl">
  <img class="rings" src="${BASE}assets/cases/ringen.webp" alt="" aria-hidden="true">
  <header class="cols txt"><div><p class="small">${esc(c.client)}</p><h1>${nb(c.title)}</h1><p>${nb(c.intro)}</p></div></header>
