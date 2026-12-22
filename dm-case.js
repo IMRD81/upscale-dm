@@ -71,7 +71,7 @@ const nb=s=>esc(s).replace(/ ([^ ]{1,3}) /g,' $1&nbsp;').replace(/ ([^ ]+)$/,'&n
 
 function render(c){
  const i=CASES.indexOf(c),next=CASES[(i+1)%CASES.length];
- const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=4" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
+ const shot=(n,cls='')=>{const [w,h,alt]=c.imgs[n];return `<figure class="shot ${cls}" style="aspect-ratio:${w}/${h}"><img src="${BASE}assets/cases/${c.slug}-${n+1}.webp?v=5" alt="${esc(alt)}" width="${w}" height="${h}" ${n?'loading="lazy"':''} decoding="async"></figure>`};
  return `<div class="wrap" lang="nl">
  <img class="rings" src="${BASE}assets/cases/ringen.webp" alt="" aria-hidden="true">
  <header class="cols txt"><div><p class="small">${esc(c.client)}</p><h1>${nb(c.title)}</h1><p>${nb(c.intro)}</p></div></header>
